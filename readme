@@ -1,0 +1,137 @@
+# 📧 Python Mail Merge (Gmail Automation)
+
+A simple Python-based mail merge tool that sends **personalized emails using Gmail SMTP** directly from your desktop.  
+It allows you to send bulk customized messages using data from a CSV file — similar to tools like **YAMM (Yet Another Mail Merge)**.
+
+---
+
+## 🚀 Features
+
+- Send personalized bulk emails via **Gmail SMTP**  
+- Use **variables** like `{{Name}}`, `{{Email}}`, etc., in your subject and message  
+- Automatically updates CSV after sending (`--write-back`)  
+- Set a **sending limit** for testing (`--limit`)  
+- Log every email sent in `contacts_send_log.csv`  
+- Simple, secure, and works locally on your PC  
+
+---
+
+## 🧩 Folder Structure
+
+Mail Merge/
+│
+├── send_mail.py # Main Python script
+├── contacts.csv # List of recipients
+├── contacts_send_log.csv # Auto-created after sending
+└── README.md # Documentation
+
+markdown
+Copy code
+
+---
+
+## 📋 Prerequisites
+
+1. **Python 3.8 or higher**
+2. Enable **Less Secure App Access** or use an **App Password** in Gmail:
+   - Go to [https://myaccount.google.com/security](https://myaccount.google.com/security)
+   - Enable **2-Step Verification**
+   - Create an **App Password** for “Mail”
+   - Use that app password in your script instead of your normal Gmail password
+
+3. Install required libraries:
+   ```bash
+   pip install pandas
+🧠 CSV Format
+Your contacts.csv should look like this:
+
+Name	Email	Message
+Ali Khan	ali@example.com	Hi {{Name}}, welcome to our newsletter!
+Sara Ahmed	sara@example.com	Hello {{Name}}, here’s your update!
+
+You can add more columns if you want (like Company, Phone, etc.)
+Use them in the message or subject with double curly braces, e.g. {{Company}}.
+
+⚙️ Configuration (inside send_mail.py)
+Before running, edit these lines at the top of your script:
+
+python
+Copy code
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
+SMTP_USER = "your_email@gmail.com"
+SMTP_PASS = "your_app_password"
+SENDER_NAME = "Your Name"
+🧾 Usage
+🔹 1. Test Send (limit to 5 emails)
+bash
+Copy code
+python send_mail.py --limit 5 --write-back
+🔹 2. Send with Custom Subject
+bash
+Copy code
+python send_mail.py --subject "Hello {{Name}}, news for you" --write-back
+🔹 3. Send to All Contacts
+bash
+Copy code
+python send_mail.py --subject "Welcome {{Name}}!" --write-back
+🔹 4. Test with a Small Batch (dry run)
+If you have a dry-run mode in your code (optional):
+
+bash
+Copy code
+python send_mail.py --subject "Testing Mail Merge" --dry-run
+🧮 Command Options
+Flag	Description
+--subject	Sets custom subject (supports {{Name}})
+--limit	Sends only the first N emails (for testing)
+--write-back	Marks “Sent” in CSV and saves a log
+--dry-run	(Optional) Runs without sending emails
+
+🗂 Example Output
+After sending, a file contacts_send_log.csv will be created:
+
+Name	Email	Message	Status
+Ali Khan	ali@example.com	Hi Ali, welcome to our newsletter!	SENT
+Sara Ahmed	sara@example.com	Hello Sara, here’s your update!	SENT
+
+🧰 Troubleshooting
+Issue	Cause	Fix
+smtplib.SMTPAuthenticationError	Wrong password or app password missing	Use Gmail App Password
+Path.replace() takes 2 positional arguments but 3 were given	Wrong file path handling	Use string .replace() not Path method
+Emails not received	Gmail blocking sign-in	Enable “Allow less secure apps” or use app password
+CSV not updating	Missing --write-back flag	Add --write-back at the end of command
+
+🔐 Security Tip
+Never share your Gmail password publicly.
+
+Always use an App Password.
+
+Add contacts_send_log.csv to .gitignore before pushing to GitHub.
+
+🌐 Future Expansion
+You can later modify this tool to:
+
+Support Zoho Mail, Outlook, or custom SMTP
+
+Add HTML templates for beautiful emails
+
+Create a Chrome Extension or Web Dashboard
+
+Add scheduling and tracking
+
+🧑‍💻 Author
+Muhammad Umer
+Python Developer | WordPress & SEO Specialist
+📧 [your_email@example.com]
+🌍 GitHub Profile
+
+📜 License
+This project is open source under the MIT License — free to use and modify.
+
+
+
+---
+
+Would you like me to include a short **“Getting Started”** section (like how to clone, install, and run) with GitHub commands too?  
+I can make it look exactly like professional open-source README files.
